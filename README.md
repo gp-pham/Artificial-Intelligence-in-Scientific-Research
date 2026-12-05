@@ -1,10 +1,19 @@
-# Twitter-Sentiment-and-Thematic-Analysis-of-vaccines-in-Covid-19
-Sentiment and thematic analysis of tweets on Twitter about vaccinations in 2020-2021
+# Artificial Intelligence in Scientific Research
+Semantic and thematic analysis of scientific articles abstracts in 2021-2026
 
+Research Questions:
+RQ1: In which fields of study is AI most researched?
+RQ2: What is the tone associated with these research on AI: gain/ opportunities; loss/ threats or neutral? 
+RQ3: What are the common topics related to AI research (e.g. AI training, AI implementation, AI policy) and these topics are mainly employed by which field of study?
 
-RQ: what are the most discussed topics surrounding COvid-19 vaccines on Twitter during 2020-2021? And what are the general sentiment towards these topics?
+Source: 
++ Dataset: OpenAlex
++ Libraries: spaCy, SentenceTransformers, sklearn, BERTopic
 
-dataset: https://www.kaggle.com/datasets/gpreda/all-covid19-vaccines-tweets
-method: spaCy NLP library, TF-IDF to cluster keywords and topics; VADER for sentiment analysis and emotional valence
-for topic creation: refer to papers(e.g. https://www.jmir.org/2021/6/e24435/) to identify possible topics
-
+Execution Plan:
+1. API call on Open Alex
+2. Load onto Pandas dataframes for cleaning and processing
+3. spaCy for lemmatization and phrase matching to identify framing of abstracts
+4. Embedding and Clustering with SentenceTransformer and SKlearn
+5. Topic Modelling with BERTopic
+6. Visualization with Plotly and StreamLit
