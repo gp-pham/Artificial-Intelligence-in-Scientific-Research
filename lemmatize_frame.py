@@ -10,11 +10,11 @@ nlp = sp.load("en_core_web_md")
 df = pd.read_csv("abstracts_cleaned.csv")
 #df_test = df.iloc[0:44]
 
-#increase can overlap easily
+#create a list of lemmas using hand-coding and Claude generation -> refine by reading the results and cross-check with human eval
 gain_words = ["benefit", "advantage", "opportunity", "enhance", "empower", "unburden",
               "augment", "accelerate", "strengthen", "boost", "efficient", "elevate", 
               "success", "improve", "improvement", "profit", "growth", "promise", 
-              "promising", "productivity", "efficiency", "outperform", "superior"]
+              "promising", "productivity", "outperform", "superior"]
 gain_phrases = ["profound impact", "improve efficiency", "significant potential", 
                 "technological advancement", "technological development", "significantly improve"]
 
@@ -23,14 +23,13 @@ loss_words = ["risk", "harm", "threat", "danger", "endanger",
               "drawback", "vulnerability", "burden", "cost", "loss", "decline", "degrade",
               "failure", "misuse", "disruption", "displacement", "unemployment",
               "inequality", "uncertainty", "misinformation", "anxiety"]
-loss_phrases = ["biodiversity loss", "economic cost", "ethical concern", 
-                "data privacy issue", "data privacy concern" "legal concern", "lack of transparency"
-                "cybersecurity risk"]
+loss_phrases = ["biodiversity loss", "economic cost", "ethical concern", "data privacy issue", 
+                "data privacy concern" "legal concern", "lack of transparency", "cybersecurity risk"]
 
-#phrases that are common in scientific research so it would be best to ignore them
+#phrases common in scientific research so it would be best to ignore them
+#also AI technological advancement/ development would be discussing about AI's own development
 ignore_phrases = ["negative correlation", "algorithmic bias", "limitation", "challenge", "concern", 
-                  "AI technological advancement", "AI technological development", "trustworthy summary"
-                  "ethical consideration"]
+                  "AI technological advancement", "AI technological development", "ethical consideration"]
 
 #phrase matcher matching single words on lemmas
 matcher = Matcher(nlp.vocab)
@@ -50,25 +49,12 @@ def get_spans(doc):
     spans = list(matcher(doc, as_spans= True)) + list(phrase_matcher(doc, as_spans = True))
     return filter_spans(spans)
 
-def is_negated(span):
-    for tokens in span:
-        for a_token in tokens.children:
-            if (a_token.dep_ == "neg") or (a_token.dep_ == "det" and a_token.lower_ == "no"):
-                return True
-        for a_token in tokens.head.children:
-            if a_token.dep_ == "neg":
-                return True
-    return False
-
 def count_framing(doc):
-    gain_hits, loss_hits, negated_hits = Counter(), Counter(), Counter()
-    gain, loss, negated = 0, 0 ,0
+    gain_hits, loss_hits = Counter(), Counter()
+    gain, loss = 0, 0
     for span in get_spans(doc):
         if span.label_ == "ignore":
             continue
-        if is_negated(span): 
-            negated += 1
-            negated_hits[span.lemma_.lower()] += 1
             continue
         if span.label_ == "gain":
             gain += 1
@@ -76,23 +62,20 @@ def count_framing(doc):
         elif span.label_ == "loss":
             loss += 1
             loss_hits[span.lemma_.lower()] += 1
-    return gain, loss, negated, len(doc), gain_hits, loss_hits, negated_hits
+    return gain, loss, len(doc), gain_hits, loss_hits
 
-total_gain_hits, total_loss_hits, total_negated_hits = Counter(), Counter(), Counter()
+total_gain_hits, total_loss_hits = Counter(), Counter()
 gain, loss, negated, tokens = [], [], [], []
 for doc in nlp.pipe(df["abstract"], batch_size = 50):
-    n_gain, n_loss, n_negated, n_tokens, gain_hits, loss_hits, negated_hits = count_framing(doc)
+    n_gain, n_loss, n_tokens, gain_hits, loss_hits = count_framing(doc)
     gain.append(n_gain)
     loss.append(n_loss)
-    negated.append(n_negated)
     tokens.append(n_tokens)
     total_gain_hits.update(gain_hits)
     total_loss_hits.update(loss_hits)
-    total_negated_hits.update(negated_hits)
 
 df["gain"] = gain
 df["loss"] = loss
-df["negated"] = negated
 df["token_count"] = tokens
 
 def label_frame(gain, loss):
@@ -124,6 +107,5 @@ df["frame"] = labels
 
 #print("gain:", total_gain_hits.most_common(20))
 #print("loss:", total_loss_hits.most_common(20))
-print("negated:", total_negated_hits)
 
 df.to_csv("framed_abstracts.csv", index = False)
