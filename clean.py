@@ -5,9 +5,11 @@ os.chdir("Artificial-Intelligence-in-Scientific-Research")
 df = pd.read_csv("abstracts_600.csv")
 #perform checks
 print("total NA:", df.isna().sum())
+print(df.shape())
+print(df.head(5))
 
 #several criteria for abstracts:
-#first: > 22 words and < 500: too short or too long could be placeholder or body text
+#first: > 22 words and < 500: too short or too long could be placeholder or body text; is chosen after reading through some texts
 word_count = df["abstract"].str.split().str.len()
 df["word_count"] = word_count
 
@@ -32,5 +34,6 @@ print("total after drop not abstracts:", len(df))
 df = df.drop(21).reset_index(drop=True)
 df = df.drop(36).reset_index(drop=True)
 print("total after semantic check:", len(df))
+
 
 df.to_csv("abstracts_cleaned.csv", index = False)
