@@ -1,0 +1,41 @@
+01.12.2026 (~3-4 hrs)
+- What: Learn about spaCy library & core concepts
++ Core Concepts: containers (doc, span, tokens), token attributes
++ Core Features & Methods: tokenization, lemmatization, word vectors, matching, pipes
+
+>Source
++ FreeCodeCamp video on Spacy: https://www.youtube.com/watch?v=dIUTsFT2MeQ 
+=> understand spaCy implementation in action
++ Spacy Documents: https://spacy.io/usage/spacy-101#annotations
+=> understand available features and their rules
+
+>Reflection: 
++ I can see how spaCy is very easy and effective for analyzing large chunks of texts
++ A lot of new concepts and methods, most of my time was spent on getting comfortable with spaCy on mock texts
++ The word vectors and pipelines are very interesting concepts, but they took time to understand
+
+03.12.2026 (4-5hrs)
++ API call on OpenAlex: sample with 600 articles
++ Load into pandas dataframe for processing and cleaning
++ Use spaCy for lemmatization 
++ learn SentenceTransformers and BERTopics
+
+
+05.12.2026 (4-5hrs)
++ hand code some of the abstracts to assign frames and topics
++ create functions to check for context and frequencies of certain lemmas to better refined word-list
++ complete code for cleaning, lemmatizing and framing
++ develop temrs to ignore
+
+06.12.2026 (3hrs)
++ double check between human and code framing and fine-tune
+> on a dataset of 44 abstracts: matched 29, mismatched 15
+> 2nd attempt: matched 35, mismatched 9
+> 3rd attempt: matched 38, mismatched 6 (6/44 ~ 13.6%)
+#enhancing understanding: more neutral, but easily mistaken as gain-frame TvT
+
++ applying embedding and kmean clustering
+
+07.12.2026
++ refining clusters created through kmean clustering
++ testing different number of cluster centers + refining list of stop words for clearer clusters
