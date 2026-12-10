@@ -5,7 +5,7 @@ import pandas as pd
 url = "https://api.openalex.org/works"
 params = {
     "search": "artificial intelligence",       
-    "filter": "has_abstract:true,publication_year:2025-2026,type:article",
+    "filter": "has_abstract:true,publication_year:2021-2026,type:article,language:en",
     "per-page": 100,
     "cursor": "*",
     "corpus":"all",
@@ -40,8 +40,8 @@ def get_work(a_work):
     })
     return papers
 
-#set max papers to 500 for testing purposes
-max_papers = 500
+#max_papers = 10000 will pull 100 extra since len(papers) are set to (less or equal)
+max_papers = 10000
 papers = []
 while params["cursor"] and len(papers) <= max_papers:
     response = requests.get(url, params=params, timeout = 30)
@@ -53,12 +53,13 @@ while params["cursor"] and len(papers) <= max_papers:
     for a_work in data["results"]:
         papers.extend(get_work(a_work))
 
+    #go to next page
     params["cursor"] = data["meta"].get("next_cursor")
-    time.sleep(0.2)
+    time.sleep(0.5)
        
 
 df = pd.DataFrame(papers)
 print(len(df))
 print(df.head(10))
 df.info()
-df.to_csv("abstracts_500.csv", index=False)
+df.to_csv("abstracts_raw.csv", index=False)
