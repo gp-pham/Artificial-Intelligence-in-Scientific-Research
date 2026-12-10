@@ -2,18 +2,17 @@
 Semantic and thematic analysis of scientific articles abstracts in 2021-2026
 
 Research Questions:
-RQ1: In which fields of study is AI most researched?
-RQ2: What is the tone associated with these research on AI: gain/ opportunities; loss/ threats or neutral? 
-RQ3: What are the common topics related to AI research (e.g. AI training, AI implementation, AI policy) and these topics are mainly employed by which field of study?
+**RQ1**: From 2021-2026, what is the distribution of frames of the scientific articles on Artificial Intelligence?
+**RQ2**: Which broad domains do these scientific articles fall into? and how are gain/loss framed articles distributed within these domains?
 
 Source: 
 + Dataset: OpenAlex
-+ Libraries: spaCy, SentenceTransformers, sklearn, BERTopic
++ Libraries: spaCy, Langdetect, SentenceTransformers, sklearn, matplotlib
 
 Execution Plan:
 1. API call on Open Alex
 2. Load onto Pandas dataframes for cleaning and processing
 3. spaCy for lemmatization and phrase matching to identify framing of abstracts
-4. Embedding and Clustering with SentenceTransformer and SKlearn
-5. Topic Modelling with BERTopic
-6. Visualization with Plotly and StreamLit
+4. Embedding with SentenceTransformer
+5. Clustering and Labelling with SKlearn KMeans and TfidfVectorizer
+6. Visualization with matplotlib
